@@ -1,51 +1,41 @@
 import unittest
 import utilities
 
-class TestStringMethods(unittest.TestCase):
 
-    def test_roomcreate(self):
-        utilities.delete_room("Howdy1");
-        #clean out
+class TestRoomMethods(unittest.TestCase):
 
-        roomsBeforeCall =  utilities.count_rooms();
-        utilities.create_room({"room" : "Howdy1"});
-        roomsAfterCall = utilities.count_rooms();
-        utilities.delete_room("Howdy1");
-        self.assertEqual(roomsBeforeCall + 1, roomsAfterCall);
+    def test_room_create(self):
+        utilities.delete_room("Howdy1")
 
-        
+        rooms_before = utilities.count_rooms()
+        utilities.create_room({"room": "Howdy1"})
+        rooms_after = utilities.count_rooms()
+        utilities.delete_room("Howdy1")
+        self.assertEqual(rooms_before + 1, rooms_after)
 
-    def test_roomdelete(self):
-        utilities.delete_room("Howdy2");
-        #clean out
+    def test_room_delete(self):
+        utilities.delete_room("Howdy2")
 
-        utilities.create_room({"room" : "Howdy2"});
-        roomsBeforeCall =  utilities.count_rooms();
-        utilities.delete_room("Howdy2");
-        roomsAfterCall = utilities.count_rooms();
-        self.assertEqual(roomsBeforeCall - 1, roomsAfterCall);
-        
-    
-    def test_createMultipleRooms(self):
+        utilities.create_room({"room": "Howdy2"})
+        rooms_before = utilities.count_rooms()
+        utilities.delete_room("Howdy2")
+        rooms_after = utilities.count_rooms()
+        self.assertEqual(rooms_before - 1, rooms_after)
 
-        utilities.delete_room("Yabba");
-        utilities.delete_room("Dabba");
-        utilities.delete_room("Doo");
-        utilities.delete_room("Badoo");
-        #clean out
+    def test_create_multiple_rooms(self):
+        room_names = ["Yabba", "Dabba", "Doo", "Badoo"]
+        for name in room_names:
+            utilities.delete_room(name)
 
-        roomsBeforeCall =  utilities.count_rooms();
-        utilities.create_room({"room": "Yabba"});
-        utilities.create_room({"room": "Dabba"});
-        utilities.create_room({"room": "Doo"});
-        utilities.create_room({"room": "Badoo"});
-        roomsAfterCall =  utilities.count_rooms();
-        utilities.delete_room("Yabba");
-        utilities.delete_room("Dabba");
-        utilities.delete_room("Doo");
-        utilities.delete_room("Badoo");
-        self.assertEqual(roomsBeforeCall, roomsAfterCall-4);
+        rooms_before = utilities.count_rooms()
+        for name in room_names:
+            utilities.create_room({"room": name})
+        rooms_after = utilities.count_rooms()
 
+        for name in room_names:
+            utilities.delete_room(name)
+
+        self.assertEqual(rooms_before + 4, rooms_after)
 
 
 if __name__ == '__main__':
